@@ -49,7 +49,6 @@ jobs:
     needs: quality
     env:
       CI: "true"
-      ENTRYFY_PGDATA: ${{ runner.temp }}/entryfy-pg
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -60,6 +59,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Run Playwright (starts local stack + app itself, see playwright.config.ts)
         run: npx playwright test --project=chromium
+        env:
+          ENTRYFY_PGDATA: ${{ runner.temp }}/entryfy-pg
       - name: Generate evidence documents from real results
         if: always()
         run: npm run test:summary
