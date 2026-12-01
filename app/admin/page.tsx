@@ -10,7 +10,7 @@ export default async function AdminHome() {
   if (!a.ok) return <Alert tone="error">Could not load analytics.</Alert>;
   const n = (k: string) => Number(a[k] ?? 0);
   const cats = (a.categories ?? []) as { name: string; events: number }[], pop = (a.popular ?? []) as { title: string; sold: number }[], act = (a.activity ?? []) as { day: string; bookings: number }[];
-  return (<><PageHeader title="Platform overview" description="Live figures computed from the database." />
+  return (<><PageHeader eyebrow="Administration" title="Platform overview" description="Live figures computed from the database." />
     <div className="grid grid-cols-2 gap-4 lg:grid-cols-4" data-testid="admin-stats">
       <Stat label="Total users" value={n("total_users")} /><Stat label="Organizers" value={n("total_organizers")} /><Stat label="Events" value={n("total_events")} hint={`${n("published_events")} published`} /><Stat label="Registrations" value={n("total_registrations")} />
       <Stat label="Bookings" value={n("total_bookings")} hint={`${n("confirmed_bookings")} confirmed`} /><Stat label="Revenue (demo)" value={moneyAlways(n("revenue_minor"))} /><Stat label="Pending organizers" value={n("pending_organizers")} /><Stat label="Open reports" value={n("open_reports")} /></div>

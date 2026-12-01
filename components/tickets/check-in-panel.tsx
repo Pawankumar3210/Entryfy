@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, XCircle } from "lucide-react";
+import { CheckCircle2, ScanLine, XCircle } from "lucide-react";
 import { Button, Card, Input } from "@/components/ui";
 
 type Result = { ok: boolean; error?: string; message?: string; attendee?: string; ticket_code?: string; ticket_type?: string; checked_in?: boolean; checked_in_at?: string };
@@ -43,27 +43,34 @@ export function CheckInPanel({ eventId, initial }: { eventId: string; initial: {
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_18rem]">
       <div className="space-y-4">
-        <Card className="space-y-3 p-5">
+        <Card className="space-y-4 p-5">
           <form onSubmit={(e) => { e.preventDefault(); void run(code, true); }} className="space-y-3" aria-label="Ticket lookup">
-            <label htmlFor="code" className="text-sm font-medium">Ticket ID or scanned code</label>
-            <Input id="code" value={code} onChange={(e) => setCode(e.target.value)} placeholder="TKT-XXXXXXXXXX" autoComplete="off" />
-            <div className="flex flex-wrap gap-2"><Button type="submit" disabled={busy}>Verify &amp; check in</Button><Button type="button" variant="secondary" disabled={busy} onClick={() => void run(code, false)}>Verify only</Button>
-              {supported && (scanning ? <Button type="button" variant="ghost" onClick={stopScan}>Stop camera</Button> : <Button type="button" variant="ghost" onClick={startScan}>Scan QR with camera</Button>)}</div>
+            <div>
+              <label htmlFor="code" className="mb-1.5 block text-sm font-semibold">Ticket ID or scanned code</label>
+              <Input id="code" value={code} onChange={(e) => setCode(e.target.value)} placeholder="TKT-XXXXXXXXXX" autoComplete="off" className="h-12 font-mono" />
+            </div>
+            <div className="flex flex-wrap gap-2"><Button type="submit" disabled={busy}><CheckCircle2 size={16} />Verify &amp; check in</Button><Button type="button" variant="secondary" disabled={busy} onClick={() => void run(code, false)}>Verify only</Button>
+              {supported && (scanning ? <Button type="button" variant="ghost" onClick={stopScan}>Stop camera</Button> : <Button type="button" variant="ghost" onClick={startScan}><ScanLine size={16} />Scan QR with camera</Button>)}</div>
             {!supported && <p className="text-xs text-muted">QR camera scanning isn&apos;t supported in this browser — use the manual ticket ID lookup.</p>}
             {scanErr && <p role="alert" className="text-xs text-danger">{scanErr}</p>}
           </form>
-          {scanning && <video ref={video} muted playsInline className="w-full rounded-md bg-black" aria-label="Camera preview" />}
+          {scanning && <video ref={video} muted playsInline className="w-full rounded-xl bg-black" aria-label="Camera preview" />}
         </Card>
         <div aria-live="assertive" data-testid="checkin-result">
           {res && (res.ok ? (
-            <Card className="border-ok p-5"><div className="flex items-center gap-3 text-ok"><CheckCircle2 size={32} /><div><p className="text-lg font-semibold">{res.checked_in ? "Checked in" : "Valid ticket"}</p><p className="text-sm text-fg">{res.attendee} · {res.ticket_type} · <span className="font-mono">{res.ticket_code}</span></p></div></div>
+            <Card className="border-ok/50 bg-ok/[0.06] p-5"><div className="flex items-center gap-3 text-ok"><span className="grid h-12 w-12 place-items-center rounded-2xl border border-ok/30 bg-ok/10"><CheckCircle2 size={26} /></span><div><p className="text-lg font-semibold">{res.checked_in ? "Checked in" : "Valid ticket"}</p><p className="text-sm text-fg">{res.attendee} · {res.ticket_type} · <span className="font-mono">{res.ticket_code}</span></p></div></div>
               {!res.checked_in && <Button className="mt-4" onClick={() => void run(res.ticket_code!, true)}>Confirm check-in</Button>}</Card>
           ) : (
-            <Card className="border-danger p-5"><div className="flex items-center gap-3 text-danger"><XCircle size={32} /><div><p className="text-lg font-semibold">{TITLES[res.error ?? ""] ?? "Rejected"}</p><p className="text-sm text-fg">{res.message}{res.attendee ? ` (${res.attendee})` : ""}</p>
+            <Card className="border-danger/50 bg-danger/[0.06] p-5"><div className="flex items-center gap-3 text-danger"><span className="grid h-12 w-12 place-items-center rounded-2xl border border-danger/30 bg-danger/10"><XCircle size={26} /></span><div><p className="text-lg font-semibold">{TITLES[res.error ?? ""] ?? "Rejected"}</p><p className="text-sm text-fg">{res.message}{res.attendee ? ` (${res.attendee})` : ""}</p>
               {res.checked_in_at && <p className="text-xs text-muted">First checked in {new Date(res.checked_in_at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} IST</p>}</div></div></Card>))}
         </div>
       </div>
-      <Card className="h-fit p-5" data-testid="checkin-stats"><p className="text-xs uppercase tracking-wide text-muted">Check-in progress</p><p className="mt-1 text-3xl font-semibold">{stats.checked_in} / {stats.total}</p><p className="text-sm text-muted">{stats.rate}% checked in</p></Card>
+      <Card className="h-fit p-5 lg:sticky lg:top-24" data-testid="checkin-stats">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">Check-in progress</p>
+        <p className="display-title mt-1 text-3xl font-semibold">{stats.checked_in} <span className="text-lg font-normal text-muted">/ {stats.total}</span></p>
+        <div className="mt-3 h-2 overflow-hidden rounded-full bg-soft"><div className="h-full rounded-full bg-[linear-gradient(90deg,var(--accent),var(--accent-2))] transition-all" style={{ width: `${Math.min(100, stats.rate)}%` }} /></div>
+        <p className="mt-2 text-sm text-muted">{stats.rate}% checked in</p>
+      </Card>
     </div>
   );
 }

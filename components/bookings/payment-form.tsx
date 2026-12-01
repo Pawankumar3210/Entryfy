@@ -1,7 +1,8 @@
 "use client";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Alert, Button, Field, Input, Select } from "@/components/ui";
+import { CreditCard, ShieldCheck, Smartphone } from "lucide-react";
+import { Alert, Button, Field, Input } from "@/components/ui";
 
 export function PaymentForm({ bookingId, amountLabel }: { bookingId: string; amountLabel: string }) {
   const router = useRouter();
@@ -29,20 +30,35 @@ export function PaymentForm({ bookingId, amountLabel }: { bookingId: string; amo
   return (
     <form onSubmit={(e) => { e.preventDefault(); submit("pay", e.currentTarget); }} className="space-y-4" noValidate aria-label="Demo payment">
       <Alert tone="warn"><strong>DEMO MODE — NO REAL MONEY WILL BE CHARGED.</strong> Use only the fictitious demo credentials listed below.</Alert>
-      <Field id="method" label="Payment method"><Select id="method" value={method} onChange={(e) => setMethod(e.target.value as "card" | "upi")}><option value="card">Demo card</option><option value="upi">Demo UPI</option></Select></Field>
+      <div className="rounded-xl border border-line bg-soft/40 p-1.5">
+        <div className="grid grid-cols-2 gap-1.5">
+          {([["card", "Demo card", CreditCard], ["upi", "Demo UPI", Smartphone]] as const).map(([value, label, Icon]) => (
+            <button key={value} type="button" onClick={() => setMethod(value)} aria-pressed={method === value}
+              className={`inline-flex h-10 items-center justify-center gap-2 rounded-lg text-sm font-medium transition-colors ${method === value ? "bg-card text-accent shadow" : "text-muted hover:text-fg"}`}>
+              <Icon size={15} /> {label}
+            </button>
+          ))}
+        </div>
+        <label htmlFor="method" className="sr-only">Payment method</label>
+        <select id="method" value={method} onChange={(e) => setMethod(e.target.value as "card" | "upi")} className="sr-only" tabIndex={-1} aria-hidden="true"><option value="card">Demo card</option><option value="upi">Demo UPI</option></select>
+      </div>
       {method === "card" ? (<>
         <Field id="card_number" label="Card number" error={res?.field === "card_number" ? res.text : undefined}><Input id="card_number" name="card_number" inputMode="numeric" autoComplete="off" placeholder="4242 4242 4242 4242" /></Field>
         <div className="grid grid-cols-2 gap-3">
           <Field id="expiry" label="Expiry (MM/YY)" error={res?.field === "expiry" ? res.text : undefined}><Input id="expiry" name="expiry" autoComplete="off" placeholder="12/34" /></Field>
           <Field id="cvc" label="CVC" error={res?.field === "cvc" ? res.text : undefined}><Input id="cvc" name="cvc" inputMode="numeric" autoComplete="off" placeholder="123" /></Field></div>
         <Field id="holder" label="Name on card" error={res?.field === "holder" ? res.text : undefined}><Input id="holder" name="holder" autoComplete="off" /></Field>
-        <details className="text-xs text-muted"><summary className="cursor-pointer">Demo card numbers</summary><ul className="mt-2 space-y-1"><li>4242 4242 4242 4242 — success</li><li>4000 0000 0000 0002 — declined</li><li>4000 0000 0000 9995 — fails (insufficient funds)</li><li>4000 0000 0000 0069 — fails (expired card)</li></ul></details>
+        <details className="rounded-xl border border-line bg-soft/40 p-3 text-xs text-muted">
+          <summary className="cursor-pointer font-medium text-fg">Demo card numbers</summary>
+          <ul className="mt-2 space-y-1"><li>4242 4242 4242 4242 — success</li><li>4000 0000 0000 0002 — declined</li><li>4000 0000 0000 9995 — fails (insufficient funds)</li><li>4000 0000 0000 0069 — fails (expired card)</li></ul>
+        </details>
       </>) : (<>
         <Field id="upi_id" label="Demo UPI ID" error={res?.field === "upi_id" ? res.text : undefined}><Input id="upi_id" name="upi_id" autoComplete="off" placeholder="success@demo" /></Field>
         <p className="text-xs text-muted">success@demo · fail@demo · decline@demo</p></>)}
       {res && !res.field && <Alert tone={res.tone}>{res.text}</Alert>}
-      <div className="flex gap-2"><Button type="submit" disabled={busy} className="flex-1">{busy ? "Processing…" : `Pay ${amountLabel}`}</Button>
+      <div className="flex flex-col-reverse gap-2 sm:flex-row"><Button type="submit" disabled={busy} className="flex-1">{busy ? "Processing…" : `Pay ${amountLabel}`}</Button>
         <Button type="button" variant="secondary" disabled={busy} onClick={(e) => submit("cancel", e.currentTarget.form!)}>Cancel payment</Button></div>
+      <p className="flex items-center justify-center gap-1.5 text-[11px] text-muted"><ShieldCheck size={12} /> Simulated gateway · no card data is stored</p>
     </form>
   );
 }

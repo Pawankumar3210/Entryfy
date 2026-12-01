@@ -35,7 +35,7 @@ export async function AuthCard({ title, subtitle, children }: { title: string; s
           <Card className="w-full p-6 shadow-2xl sm:p-8">
             <h1 className="display-title text-2xl font-semibold">{title}</h1>
             {subtitle && <p className="mt-1.5 text-sm text-muted">{subtitle}</p>}
-            <div className="mt-6">{children}</div>
+            <div className="mt-6 [&_form>button[type=submit]]:w-full">{children}</div>
           </Card>
         </div>
       </main>

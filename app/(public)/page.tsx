@@ -124,10 +124,10 @@ export default async function Home() {
           <div className="relative mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line/70 lg:grid-cols-4">
               {statsRows.map(([label, value, hint]) => (
-                <div key={label} className="bg-card/80 px-5 py-4 backdrop-blur">
-                  <dd className="display-title text-2xl font-semibold sm:text-3xl" data-testid="platform-stat">{value}</dd>
-                  <dt className="mt-0.5 text-sm font-medium">{label}</dt>
-                  <p className="text-[11px] uppercase tracking-wide text-muted">{hint}</p>
+                <div key={label} className="flex flex-col bg-card/80 px-5 py-4 backdrop-blur">
+                  <dt className="order-2 mt-0.5 text-sm font-medium">{label}</dt>
+                  <dd className="order-1 display-title text-2xl font-semibold sm:text-3xl" data-testid="platform-stat">{value}</dd>
+                  <dd className="order-3 text-[11px] uppercase tracking-wide text-muted">{hint}</dd>
                 </div>
               ))}
             </dl>

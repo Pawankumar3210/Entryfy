@@ -65,34 +65,45 @@ export function BookingPanel({ eventId, tickets, signedIn, open, closedMessage }
           const soldOut = t.remaining <= 0;
           const max = Math.min(t.max_per_booking, Math.max(t.remaining, 0));
           return (
-            <li key={t.id} className="rounded-md border border-line p-3" data-testid="ticket-type">
-              <div className="flex items-start justify-between gap-2">
-                <div><p className="font-medium">{t.name}</p>{t.description && <p className="text-xs text-muted">{t.description}</p>}
-                  <p className="mt-1 text-xs text-muted">{soldOut ? <Badge tone="danger">Sold out</Badge> : `${t.remaining} left · max ${t.max_per_booking} per booking`}</p></div>
-                <p className="font-semibold">{money(t.price_minor)}</p>
+            <li key={t.id} className="rounded-xl border border-line bg-soft/40 p-3.5 transition-colors focus-within:border-accent/50" data-testid="ticket-type">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="font-semibold">{t.name}</p>
+                  {t.description && <p className="mt-0.5 text-xs text-muted">{t.description}</p>}
+                  <p className="mt-1.5 text-xs text-muted">{soldOut ? <Badge tone="danger">Sold out</Badge> : <>{t.remaining} left · max {t.max_per_booking} per booking</>}</p>
+                </div>
+                <p className="display-title shrink-0 text-base font-semibold">{money(t.price_minor)}</p>
               </div>
               {soldOut ? (
                 <div className="mt-3">{t.waitlistEntryId ? <Badge tone="accent">You&apos;re on the waitlist</Badge> :
-                  signedIn ? <Button size="sm" variant="secondary" disabled={busy} onClick={() => waitlist(t)}>Join waitlist</Button> : <Link href="/login" className="text-sm text-accent">Sign in to join the waitlist</Link>}</div>
+                  signedIn ? <Button size="sm" variant="secondary" disabled={busy} onClick={() => waitlist(t)}>Join waitlist</Button> : <Link href="/login" className="text-sm font-medium text-accent">Sign in to join the waitlist</Link>}</div>
               ) : (
-                <div className="mt-3 flex items-center gap-2"><label htmlFor={`qty-${t.id}`} className="text-sm text-muted">Quantity</label>
-                  <Input id={`qty-${t.id}`} type="number" inputMode="numeric" min={0} max={max} value={qty[t.id] ?? 0} className="h-9 w-20"
-                    onChange={(e) => setQ(t.id, Number.isFinite(e.target.valueAsNumber) ? e.target.valueAsNumber : 0)} /></div>
+                <div className="mt-3 flex items-center gap-2.5">
+                  <label htmlFor={`qty-${t.id}`} className="text-xs font-medium uppercase tracking-wide text-muted">Quantity</label>
+                  <Input id={`qty-${t.id}`} type="number" inputMode="numeric" min={0} max={max} value={qty[t.id] ?? 0} className="h-9 w-20 bg-card text-center font-semibold"
+                    onChange={(e) => setQ(t.id, Number.isFinite(e.target.valueAsNumber) ? e.target.valueAsNumber : 0)} />
+                </div>
               )}
             </li>
           );
         })}
       </ul>
-      {signedIn && <div className="flex gap-2"><label htmlFor="coupon" className="sr-only">Coupon code</label><Input id="coupon" placeholder="Coupon code" value={code} onChange={(e) => { setCode(e.target.value.toUpperCase()); setApplied(null); }} />
-        <Button type="button" variant="secondary" onClick={applyCoupon} disabled={busy}>Apply</Button></div>}
-      <dl className="space-y-1 border-t border-line pt-3 text-sm" aria-live="polite">
+      {signedIn && (
+        <div className="flex gap-2">
+          <label htmlFor="coupon" className="sr-only">Coupon code</label>
+          <Input id="coupon" placeholder="Coupon code" value={code} onChange={(e) => { setCode(e.target.value.toUpperCase()); setApplied(null); }} />
+          <Button type="button" variant="secondary" onClick={applyCoupon} disabled={busy}>Apply</Button>
+        </div>
+      )}
+      <dl className="space-y-1.5 rounded-xl border border-line bg-soft/40 p-3.5 text-sm" aria-live="polite">
         <div className="flex justify-between"><dt className="text-muted">Subtotal</dt><dd data-testid="subtotal">{moneyAlways(subtotal)}</dd></div>
-        {applied && <div className="flex justify-between"><dt className="text-muted">Discount</dt><dd data-testid="discount">−{moneyAlways(applied.discount)}</dd></div>}
-        <div className="flex justify-between text-base font-semibold"><dt>Total</dt><dd data-testid="total">{moneyAlways(total)}</dd></div>
+        {applied && <div className="flex justify-between text-ok"><dt>Discount</dt><dd data-testid="discount">−{moneyAlways(applied.discount)}</dd></div>}
+        <div className="flex justify-between border-t border-line pt-2 text-base font-semibold"><dt>Total</dt><dd data-testid="total">{moneyAlways(total)}</dd></div>
       </dl>
       {msg && <Alert tone={msg.tone}>{msg.text}</Alert>}
       {signedIn ? <Button className="w-full" onClick={book} disabled={busy}>{busy ? "Please wait…" : total === 0 ? "Register (free)" : "Continue to payment"}</Button>
-        : <Link href={`/login?next=/events/${eventId}`} className="inline-flex h-10 w-full items-center justify-center rounded-md bg-accent text-sm font-medium text-accent-fg">Sign in to book</Link>}
+        : <Link href={`/login?next=/events/${eventId}`} className="inline-flex h-11 w-full items-center justify-center rounded-xl bg-[linear-gradient(135deg,var(--accent),#0ea5e9)] text-sm font-semibold text-accent-fg shadow-[0_14px_36px_-18px_var(--accent)]">Sign in to book</Link>}
+      <p className="text-center text-[11px] text-muted">Demo mode · no real money will be charged</p>
     </div>
   );
 }
