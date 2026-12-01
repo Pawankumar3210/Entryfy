@@ -1,5 +1,7 @@
 # Entryfy — Event Registration & Smart Ticketing
 
+[![CI](https://github.com/Pawankumar3210/Entryfy/actions/workflows/ci.yml/badge.svg)](https://github.com/Pawankumar3210/Entryfy/actions/workflows/ci.yml)
+
 Entryfy lets attendees discover events, book tickets (free or paid), receive QR tickets and be checked in at the door; organizers create and run events; admins moderate the platform. It was built as the 4-week **Software Testing** mini-project of a five-member team, so the test evidence (plans, cases, traceability, defects, execution results) is a first-class deliverable next to the application.
 
 > **Payments are simulated.** Every payment screen shows **"DEMO MODE — NO REAL MONEY WILL BE CHARGED."** No real card data is collected or stored.

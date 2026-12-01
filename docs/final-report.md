@@ -158,7 +158,7 @@ Placing booking, payment recording, waitlist promotion, cancellation and check-i
 - E2E ran against a local stand-in (real PostgreSQL + API emulator), Chromium only; Firefox/WebKit, mobile devices and a hosted Supabase project were not tested. Storage poster upload and real e-mail were not exercised (posters via https URL work).
 - Rate limiting is in-memory per instance. Reminder "e-mails" are in-app notifications only.
 - No load, penetration or automated accessibility-engine (axe) testing; accessibility checks are limited to the ACC cases.
-- CI workflow is provided but was not executed on GitHub.
+- CI runs on GitHub Actions: a quality job (lint, typecheck, DB tests, production build) and a Chromium E2E job; both passed on the final push.
 - Test-type labels and priorities in `test-cases.csv` are heuristic.
 
 ## 21. Future enhancements
