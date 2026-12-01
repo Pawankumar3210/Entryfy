@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint, typecheck, DB tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_USER: postgres
+        ports: ["54322:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - name: Database-layer tests (Vitest against a throwaway Postgres service)
+        run: npm test
+      - name: Production build (placeholder public values only; no secrets)
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: http://localhost:3000
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: placeholder-public-key
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: vitest-results, path: test-results/vitest-results.json, if-no-files-found: ignore }
+
+  e2e:
+    name: End-to-end (Playwright, Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    needs: quality
+    env:
+      CI: "true"
+      ENTRYFY_PGDATA: ${{ runner.temp }}/entryfy-pg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - name: PostgreSQL binaries for the disposable local stack
+        run: sudo apt-get update && sudo apt-get install -y postgresql postgresql-contrib && sudo systemctl stop postgresql
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Run Playwright (starts local stack + app itself, see playwright.config.ts)
+        run: npx playwright test --project=chromium
+      - name: Generate evidence documents from real results
+        if: always()
+        run: npm run test:summary
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+            docs/testing
+          retention-days: 14

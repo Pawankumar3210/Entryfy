@@ -1,0 +1,32 @@
+Scenario ID,Module,Scenario (what must be true),Priority,Requirement,Derived test cases,Technique(s)
+TS-001,Authentication,"Users can register with validated name, email and a strong password; duplicate emails are rejected.",High,REQ-AUTH-01,5,Functional; Negative; Boundary/Equivalence
+TS-002,Authentication,"Users can sign in and out; failures are generic, rate limited and disabled accounts cannot sign in.",High,REQ-AUTH-02,7,Functional; Negative; Security
+TS-003,Authentication,Role-based redirects and route protection: dashboards require sign-in and the correct role; open redirects are neutralised.,High,REQ-AUTH-03,9,Functional; Security
+TS-004,Authentication,Password recovery does not reveal account existence; users can edit their profile with validation.,Medium,REQ-AUTH-04,2,Functional; Negative
+TS-005,Event discovery,Visitors can browse and search published events; empty and invalid cases are handled gracefully.,High,REQ-DISC-01,8,Functional; Negative
+TS-006,Event discovery,"Events can be filtered by category, city, date range and price, sorted and paginated.",Medium,REQ-DISC-02,7,Functional; Boundary/Equivalence
+TS-007,Event discovery,Only published events are publicly visible; drafts are hidden.,High,REQ-DISC-03,2,Negative
+TS-008,Event management,"Organizers can create, edit, publish and cancel their own events.",High,REQ-EVT-01,5,Functional
+TS-009,Event management,"Event data is validated (dates, capacity, prices, inventory vs capacity, required fields).",High,REQ-EVT-02,8,Negative; Boundary/Equivalence
+TS-010,Event management,Only the owning organizer (or an admin) can modify an event; attendees cannot create events.,High,REQ-EVT-03,4,Security; Negative
+TS-011,Booking,"Attendees can book free and paid tickets, including multiple ticket categories, and see their booking history.",High,REQ-BKG-01,4,Functional
+TS-012,Booking,"Quantity rules: minimum 1, per-booking limit, per-user event cap, remaining-stock check, payload validation.",High,REQ-BKG-02,6,Boundary/Equivalence; Negative; Functional
+TS-013,Booking,"Overbooking is impossible, including under concurrent requests; sold-out tickets are not bookable.",High,REQ-BKG-03,3,Negative; Concurrency
+TS-014,Booking,"Bookings are idempotent, reuse an existing pending reservation and unpaid reservations expire and release stock.",High,REQ-BKG-04,3,Negative; Functional
+TS-015,Booking,"Bookings are refused for unauthenticated users, closed registration, draft/cancelled events, tampered ticket types; users cannot see others' bookings.",High,REQ-BKG-05,5,Security; Negative
+TS-016,Waitlist,Attendees can join/leave the waitlist of sold-out tickets; freed seats are offered first-come-first-served with a time-limited hold.,Medium,REQ-WTL-01,8,Functional; Negative
+TS-017,Coupons,Valid percentage and fixed coupons are applied with a server-computed discount that is never negative and rounds down.,High,REQ-CPN-01,6,Functional; Negative
+TS-018,Coupons,"Coupon rules: validity window, active flag, usage limits (total and per user), minimum amount, event scope; concurrency safe.",High,REQ-CPN-02,9,Negative; Functional; Boundary/Equivalence; Concurrency
+TS-019,Coupons,"Organizers can create coupons with validated code format, unique codes and a percentage between 1 and 100.",Medium,REQ-CPN-03,2,Negative; Boundary/Equivalence
+TS-020,Payments (simulated),"Simulated payment flow with a clear DEMO banner; deterministic success, decline and failure outcomes; notifications.",High,REQ-PAY-01,6,Functional
+TS-021,Payments (simulated),"Payment input is validated (card number, expiry, CVC); expired reservations cannot be paid.",High,REQ-PAY-02,3,Negative
+TS-022,Payments (simulated),"A booking is never charged twice (idempotency, already-paid, concurrent submissions); cancelling payment releases stock.",High,REQ-PAY-03,4,Functional; Negative; Concurrency
+TS-023,Payments (simulated),No raw card data is stored; users can only pay their own bookings; clients cannot mark payments as successful.,High,REQ-PAY-04,4,Functional; Security; Negative
+TS-024,Tickets & QR,Confirmed bookings yield unique tickets with QR codes that are viewable and printable only by their owner.,High,REQ-TKT-01,6,Functional; Security; Negative
+TS-025,Check-in,"Organizers can verify and check in tickets by QR/code exactly once; forged, foreign, cancelled tickets and unauthorised users are rejected.",High,REQ-CHK-01,12,Functional; Negative; Concurrency; Security
+TS-026,Cancellation & refund,Attendees can cancel within the policy window with a single simulated refund; organizers can cancel events and refund everyone.,High,REQ-CAN-01,8,Functional; Negative; Concurrency; Security
+TS-027,Admin,"Attendees can request organizer access; admins review requests, manage users, see statistics and audit logs; privilege escalation is blocked.",High,REQ-ADM-01,7,Functional; Security
+TS-028,Reviews & reports,Verified attendees can review ended events once; any user can report an event to administrators.,Medium,REQ-ADM-02,3,Functional; Security
+TS-029,Organizer analytics,Organizer dashboard totals are accurate; registrations can be exported as CSV by the owner only; in-app notifications are delivered.,Medium,REQ-ADM-03,3,Functional; Security
+TS-030,Security,"API authorisation, RLS, cron secret, security headers, no secret leakage, XSS and injection resistance, friendly 404.",High,REQ-SEC-01,9,Security; Functional
+TS-031,Accessibility & UX,"Pages are keyboard accessible, labelled, responsive (mobile/tablet), support light/dark themes and load quickly.",Medium,REQ-NFR-01,9,Non-functional; Functional
