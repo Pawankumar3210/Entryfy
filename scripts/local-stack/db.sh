@@ -20,6 +20,8 @@ case "${1:-start}" in
         run "$PGBIN/initdb -D $DATA -A trust -E UTF8 >/dev/null"
       fi
       run "$PGBIN/pg_ctl -D $DATA -o '-p $PORT -k /tmp -c listen_addresses=127.0.0.1 -c max_connections=200 -c fsync=off' -l $DATA/server.log -w start" || true
+      LOCAL_ROLE=$([ "$(id -u)" = "0" ] && echo postgres || id -un)
+      run "$PGBIN/psql -h 127.0.0.1 -p $PORT -d postgres -tAc \"select 1 from pg_roles where rolname='postgres'\" | grep -q 1 || $PGBIN/createuser -h 127.0.0.1 -p $PORT -U $LOCAL_ROLE -s postgres"
       run "$PGBIN/psql -h 127.0.0.1 -p $PORT -d postgres -tc \"select 1 from pg_database where datname='$DB'\" | grep -q 1 || $PGBIN/createdb -h 127.0.0.1 -p $PORT $DB"
     elif have_docker; then
       if ! docker inspect "$CONTAINER" >/dev/null 2>&1; then
