@@ -16,6 +16,7 @@
     "test:e2e:chromium": "playwright test --project=chromium",
     "test:report": "playwright show-report playwright-report",
     "test:summary": "tsx scripts/generate-test-summary.ts",
+    "screenshots": "node scripts/capture-screenshots.mjs",
     "db:seed": "tsx scripts/seed-demo.ts",
     "db:cleanup": "tsx scripts/cleanup-test-data.ts",
     "db:promote-admin": "tsx scripts/promote-admin.ts"

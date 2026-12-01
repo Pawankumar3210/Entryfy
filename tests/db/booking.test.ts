@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { pool, q, rpc, mkUser, mkEvent, mkCoupon, items, book, pay, sold, invariants } from "./helpers";
+import { pool, q, rpc, mkUser, mkEvent, items, book, pay, sold, invariants } from "./helpers";
 
 afterAll(async () => { await pool.end(); });
 let org: string;

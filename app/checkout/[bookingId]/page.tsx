@@ -18,7 +18,7 @@ export default async function Checkout({ params }: { params: Promise<{ bookingId
   const { data: b } = await supabase.from("bookings").select("*").eq("id", bookingId).eq("user_id", user.id).maybeSingle();
   if (!b) notFound();
   if (b.status === "confirmed") redirect(`/attendee/bookings/${b.id}`);
-  const [{ data: ev }, { data: items }] = await Promise.all([supabase.from("events").select("title,starts_at,venue,city,image_url,category_slug").eq("id", b.event_id).single(), supabase.from("booking_items").select("quantity,unit_price_minor,ticket_type_id").eq("booking_id", b.id)]);
+  const [{ data: ev }, { data: items }] = await Promise.all([supabase.from("event_listing").select("title,starts_at,venue,city,image_url,category_slug").eq("id", b.event_id).single(), supabase.from("booking_items").select("quantity,unit_price_minor,ticket_type_id").eq("booking_id", b.id)]);
   const { data: tts } = await supabase.from("ticket_types").select("id,name").in("id", (items ?? []).map((i) => i.ticket_type_id));
   const name = new Map((tts ?? []).map((t) => [t.id, t.name]));
   const expired = b.status !== "pending_payment" || (b.expires_at && new Date(b.expires_at) < new Date());

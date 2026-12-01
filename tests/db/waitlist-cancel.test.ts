@@ -117,7 +117,7 @@ describe("Cancellation & refund simulation", () => {
     expect((await sold(ev.tt[0])).sold).toBe(0);
   });
   it("[TC-CAN-006] a free booking cancellation restores inventory and issues no refund", async () => {
-    const { ev, holders } = await soldOut(1, 0);
+    const { holders } = await soldOut(1, 0);
     expect(await rpc(holders[0].u, "cancel_booking", [holders[0].bid])).toMatchObject({ ok: true, refund_minor: 0 });
     expect((await q("select count(*)::int c from refunds where booking_id = $1", [holders[0].bid]))[0].c).toBe(0);
   });
@@ -125,7 +125,7 @@ describe("Cancellation & refund simulation", () => {
     const { holders } = await soldOut(); expect(await rpc(await mkUser(), "cancel_booking", [holders[0].bid])).toMatchObject({ ok: false, error: "NOT_FOUND" });
   });
   it("[TC-CAN-008] organizer cancelling an event cancels all bookings, refunds paid ones and notifies attendees", async () => {
-    const { ev, holders } = await soldOut(3, 15000);
+    const { ev } = await soldOut(3, 15000);
     const r = await rpc(org, "cancel_event", [ev.id, "Venue unavailable"]);
     expect(r).toMatchObject({ ok: true, bookings_cancelled: 3 });
     expect((await q("select count(*)::int c from refunds r join bookings b on b.id = r.booking_id where b.event_id = $1", [ev.id]))[0].c).toBe(3);

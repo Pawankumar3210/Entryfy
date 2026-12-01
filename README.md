@@ -23,6 +23,20 @@ Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Supabase (PostgreSQL,
 | Notifications | In-app notifications, scheduled reminders (cron endpoint) |
 | Analytics & admin | Organizer dashboard + CSV export, admin statistics, users, organizers, events, coupons, categories, reports, settings, audit log, reviews & reports |
 
+## Screenshots
+
+| Homepage (dark) | Homepage (light) |
+|---|---|
+| ![Homepage in dark theme](docs/screenshots/01-home-dark.png) | ![Homepage in light theme](docs/screenshots/02-home-light.png) |
+| **Discovery & filters** | **Checkout (simulated payments)** |
+| ![Events listing with filters](docs/screenshots/03-events.png) | ![Checkout with order summary](docs/screenshots/11-checkout.png) |
+| **Attendee dashboard** | **Digital QR ticket** |
+| ![Attendee dashboard](docs/screenshots/06-attendee-dashboard.png) | ![Digital ticket with QR code](docs/screenshots/08-ticket.png) |
+| **Organizer dashboard** | **Admin dashboard** |
+| ![Organizer dashboard](docs/screenshots/09-organizer-dashboard.png) | ![Admin dashboard](docs/screenshots/10-admin-dashboard.png) |
+
+More: [event detail, login and booking detail](docs/screenshots). Regenerate with `npm run screenshots` while the local stack and the app are running.
+
 ## Quick start (hosted Supabase)
 ```bash
 npm ci
@@ -33,7 +47,7 @@ npm run dev                       # http://localhost:3000
 Full instructions: [docs/setup-guide.md](docs/setup-guide.md). Deployment to Vercel + Supabase: [docs/deployment.md](docs/deployment.md).
 
 ## Quick start (no cloud account — disposable local stack)
-Requires PostgreSQL 16 binaries on the machine (no Docker needed). The local stack runs the project's real migrations on a throw-away Postgres and an API stand-in compatible with the Supabase client calls the app makes.
+Requires PostgreSQL 16 binaries on the machine, or Docker — the script automatically uses a disposable `postgres:16` container when local binaries are absent. The local stack runs the project's real migrations on a throw-away Postgres and an API stand-in compatible with the Supabase client calls the app makes.
 ```bash
 npm ci
 node scripts/local-stack/start.mjs                 # DB reset + API + demo seed (keeps running)
@@ -54,6 +68,7 @@ Demo payment values: card `4242 4242 4242 4242` succeeds · `4000 0000 0000 0002
 | `npm run test:e2e` | Same, using every configured project (`CROSS_BROWSER=1` adds Firefox/WebKit) |
 | `npm run test:report` | Open the Playwright HTML report |
 | `npm run test:summary` | Regenerate `docs/testing/*` from the real result files |
+| `npm run screenshots` | Capture `docs/screenshots/*` from a running local stack (demo accounts) |
 | `npm run db:seed` / `db:cleanup` / `db:promote-admin` | Demo data tools (dev/test projects only; guarded by env flags) |
 
 E2E against a dedicated hosted **test** project: `E2E_EXTERNAL=1 E2E_BASE_URL=https://… npm run test:e2e:chromium` (never production — the config refuses `ENTRYFY_ENV=production`).

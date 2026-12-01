@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { randomUUID } from "node:crypto";
-import { as, q, rpc, mkUser, mkEvent, mkCoupon, items, book, pay } from "./helpers";
+import { as, q, rpc, mkUser, mkEvent, mkCoupon, items, book } from "./helpers";
 
 let org: string, org2: string, admin: string, att: string, att2: string;
 beforeAll(async () => { org = await mkUser("organizer"); org2 = await mkUser("organizer"); admin = await mkUser("admin"); att = await mkUser(); att2 = await mkUser(); });

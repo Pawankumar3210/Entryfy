@@ -8,7 +8,7 @@
 import http from "node:http";
 import crypto from "node:crypto";
 import pg from "pg";
-import { sign, verify, SERVICE_ROLE_KEY } from "./keys.mjs";
+import { sign, verify } from "./keys.mjs";
 
 const PORT = Number(process.env.LOCAL_API_PORT ?? 54321);
 const DB = process.env.LOCAL_DATABASE_URL ?? "postgres://postgres@127.0.0.1:54322/entryfy_test";

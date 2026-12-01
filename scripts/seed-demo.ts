@@ -32,7 +32,7 @@ async function main() {
   const admin = await ensureUser(`admin@${D}`, "Demo Admin", "admin");
   const org1 = await ensureUser(`organizer1@${D}`, "Aarav Mehta", "organizer", "Nova Events Collective");
   const org2 = await ensureUser(`organizer2@${D}`, "Isha Kapoor", "organizer", "Campus Culture Club");
-  const att = await Promise.all([1, 2, 3, 4, 5].map((i) => ensureUser(`attendee${i}@${D}`, ["Rohan Iyer", "Meera Nair", "Kabir Singh", "Ananya Das", "Vikram Rao"][i - 1], "attendee")));
+  await Promise.all([1, 2, 3, 4, 5].map((i) => ensureUser(`attendee${i}@${D}`, ["Rohan Iyer", "Meera Nair", "Kabir Singh", "Ananya Das", "Vikram Rao"][i - 1], "attendee")));
   const { data: cats } = await svc.from("event_categories").select("id,slug");
   const cat = (s: string) => cats!.find((c) => c.slug === s)!.id;
 

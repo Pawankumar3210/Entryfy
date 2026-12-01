@@ -185,7 +185,7 @@ export default async function Home() {
 
         {/* --------------------------------------------------------- Trending */}
         <section id="trending" className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8" aria-labelledby="trending-h">
-          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
               <p className="kicker">Selling fast</p>
               <h2 id="trending-h" className="mt-2 text-2xl font-semibold sm:text-3xl">Trending now</h2>

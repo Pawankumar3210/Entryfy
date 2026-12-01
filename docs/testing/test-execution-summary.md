@@ -4,8 +4,8 @@
 
 ## Run information
 
-- Generated: 2026-11-23T01:50:58.123Z
-- Playwright run started: 2026-11-22T15:22:26.664Z; wall-clock duration: 170 s
+- Generated: 2026-12-01T15:54:10.733Z
+- Playwright run started: 2026-12-01T15:47:20.127Z; wall-clock duration: 388 s
 - Browser project: Chromium (desktop). Firefox/WebKit are configured (`CROSS_BROWSER=1`) but were **not** run.
 - Environment: local stand-in stack (`scripts/local-stack`): real PostgreSQL 16 running the project's migrations, with a PostgREST/GoTrue-compatible API emulator, plus the production build of the Next.js app. This is **not** a hosted Supabase project; see the limitations section.
 - Payments are simulated; no real money or real e-mail is involved.
@@ -73,7 +73,7 @@ None — every executed case passed in the final run.
 - Requirements with failures: 0
 - Requirements not run: 0
 
-Full mapping: `requirements-traceability-matrix.csv`. Defects: `defect-report.csv` (4 recorded).
+Full mapping: `requirements-traceability-matrix.csv`. Defects: `defect-report.csv` (6 recorded).
 
 ## Evidence
 

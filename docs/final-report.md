@@ -11,7 +11,7 @@
 | Guide / Institution / Date | *to be filled in by the team* |
 
 ## 2. Abstract
-Entryfy is a web platform for event discovery, registration and QR ticketing with attendee, organizer and administrator roles. It is built with Next.js, TypeScript, Tailwind CSS and Supabase (PostgreSQL, Auth, Storage, Row Level Security); payments are simulated. The academic focus is software testing: business rules that are hard to get right — overbooking, coupon limits, double payment, refunds and one-time check-in — are enforced atomically in the database and verified by a layered automated suite: 132 database-level tests (Vitest) and 177 end-to-end tests (Playwright, Page Object Model). In the final recorded run all 177 E2E tests and all 132 DB tests passed (Chromium, local stand-in backend). During testing four real defects were found, fixed and re-verified (§17). Traceability from 31 requirements to test cases is maintained in a matrix generated from the real results.
+Entryfy is a web platform for event discovery, registration and QR ticketing with attendee, organizer and administrator roles. It is built with Next.js, TypeScript, Tailwind CSS and Supabase (PostgreSQL, Auth, Storage, Row Level Security); payments are simulated. The academic focus is software testing: business rules that are hard to get right — overbooking, coupon limits, double payment, refunds and one-time check-in — are enforced atomically in the database and verified by a layered automated suite: 132 database-level tests (Vitest) and 177 end-to-end tests (Playwright, Page Object Model). In the final recorded run all 177 E2E tests and all 132 DB tests passed (Chromium, local stand-in backend). During testing six real defects were found, fixed and re-verified (§17). Traceability from 31 requirements to test cases is maintained in a matrix generated from the real results.
 
 ## 3. Introduction
 Campus clubs, workshops and festivals need a simple way to publish events, take registrations and admit people at the door without spreadsheets. Entryfy provides that flow end to end while being deliberately testable: stable selectors, deterministic simulated payments, and logic placed where it can be verified in isolation.
@@ -134,7 +134,7 @@ Final recorded run (generated; see `docs/testing/test-execution-summary.md`):
 All 31 requirements have every mapped case passing. These results are from the local stand-in backend, not a hosted Supabase project, and from Chromium only.
 
 ## 17. Defect analysis
-Four defects were found by the first full E2E runs and are logged in `docs/testing/defect-report.csv`:
+Six defects were found during development, E2E runs and screenshot review, and are logged in `docs/testing/defect-report.csv`:
 
 | ID | Defect | Severity | Status |
 |---|---|---|---|
@@ -142,11 +142,13 @@ Four defects were found by the first full E2E runs and are logged in `docs/testi
 | DEF-002 | Every payment submitted from the UI was rejected (`null` fields vs. schema) | Critical | Fixed, verified |
 | DEF-003 | Event creation failed silently (empty hidden id failed UUID validation; no invalid-submit feedback) | High | Fixed, verified |
 | DEF-004 | Light-theme preference not restored after reload | Medium | Fixed, verified |
+| DEF-005 | Checkout order summary blank: invalid `category_slug` column on `events` made the event lookup return null | Medium | Fixed, verified |
+| DEF-006 | Homepage horizontal scroll at 375 px: mobile Trending grid sized to nowrap text min-content | Medium | Fixed, verified |
 
-Observations: three of four were integration defects invisible to type checking, lint and the build, which supports the value of end-to-end tests. The first full run had 74 failures that traced to DEF-001. Separately, several *test-script* mistakes (ambiguous locators, wrong test data such as a free ticket for a waitlist offer, a pagination regex) were corrected; these are test issues, not product defects, and are not counted above. The core concurrency, idempotency and security rules passed without product changes.
+Observations: all six were invisible to type checking and lint, which supports the value of end-to-end testing plus screenshot review. The first full run had 74 failures that traced to DEF-001. DEF-005 survived the original suite because no assertion checked the order-summary content; the new TC-PAY-001 assertion closes that gap. DEF-006 was a responsive regression caught by the existing TC-ACC-006 check. Separately, several *test-script* mistakes (ambiguous locators, wrong test data such as a free ticket for a waitlist offer, a pagination regex) were corrected; these are test issues, not product defects, and are not counted above. The core concurrency, idempotency and security rules passed without product changes.
 
 ## 18. Screenshots and evidence
-Evidence is produced by the framework: `playwright-report/index.html`, `test-results/playwright-results.json`, and screenshots/video/trace per failing test in `test-results/artifacts/` (none exist for the final run because nothing failed). Defect evidence from the earlier failing runs was not archived; the defect log describes it. *Team action:* capture UI screenshots from the running app for the slide deck (see `docs/presentation-outline.md`).
+Evidence is produced by the framework: `playwright-report/index.html`, `test-results/playwright-results.json`, and screenshots/video/trace per failing test in `test-results/artifacts/` (none exist for the final run because nothing failed). Defect evidence from the earlier failing runs was not archived; the defect log describes it. UI screenshots from the production build are committed in [`docs/screenshots/`](screenshots) and embedded in the README; regenerate them with `npm run screenshots` against a running local stack.
 
 ## 19. Results and discussion
 Placing booking, payment recording, waitlist promotion, cancellation and check-in in locked, transactional SQL functions made concurrency tests straightforward and stable: 8 simultaneous buyers of one ticket yield exactly one booking; simultaneous cancellations produce one refund; simultaneous scans produce one check-in. Server-side recomputation of prices/discounts defeated tampered client payloads. Defects clustered in the UI/integration layer rather than in the business-rule layer.

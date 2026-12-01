@@ -24,9 +24,11 @@ export function Poster({ slug, src, title, className = "h-40", overlay = false }
     <div role="img" aria-label={`${title} poster`} className={`relative ${className} w-full overflow-hidden bg-gradient-to-br ${GRAD[slug ?? ""] ?? "from-cyan-600 via-blue-800 to-slate-950"}`}>
       <span aria-hidden className="absolute -right-6 -top-8 select-none font-display text-[9rem] font-bold leading-none text-white/10">{initial}</span>
       <span aria-hidden className="absolute inset-0 opacity-40 [background-image:radial-gradient(circle_at_20%_20%,rgba(255,255,255,0.35),transparent_45%),radial-gradient(circle_at_80%_80%,rgba(0,0,0,0.35),transparent_50%)]" />
-      <span aria-hidden className="absolute bottom-3 left-4 right-4 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/70">
-        <span className="h-px w-6 bg-white/50" /> Entryfy
-      </span>
+      {!overlay && (
+        <span aria-hidden className="absolute bottom-3 left-4 right-4 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/70">
+          <span className="h-px w-6 bg-white/50" /> Entryfy
+        </span>
+      )}
       {!overlay && (
         <span className="absolute inset-0 grid place-items-center px-6">
           <span className="line-clamp-3 text-center text-xl font-semibold tracking-tight text-white drop-shadow">{title}</span>

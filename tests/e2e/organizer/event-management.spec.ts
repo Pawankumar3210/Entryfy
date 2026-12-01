@@ -92,7 +92,7 @@ test.describe("Organizer — event management", () => {
   test("[TC-EVT-016] published events with sales cannot have a sold ticket type removed or reduced below sold", async ({ page, newUser, loginAs }) => {
     const org = await newUser("organizer"), att = await newUser(); const ev = await createEvent(org.id, { label: "Sold", tickets: [{ name: "General", price: 0, qty: 10 }] });
     const { bookAs } = await import("../../helpers/backend"); await bookAs(att, ev.id, [{ ticket_type_id: ev.ticketIds.General, quantity: 3 }]); await loginAs(org);
-    await page.goto(`/organizer/events/${ev.id}/edit`); await page.locator("#tt-qty-0").fill("2"); await page.getByRole("button", { name: "Save changes" }).click();
+    await page.goto(`/organizer/events/${ev.id}/edit`); const qty = page.locator("#tt-qty-0"); await expect(qty).toHaveValue("10"); await qty.fill("2"); await page.getByRole("button", { name: "Save changes" }).click();
     await expect(page.getByText(/cannot be lower than tickets already sold/)).toBeVisible();
   });
 });

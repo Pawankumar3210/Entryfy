@@ -1,7 +1,7 @@
 # Setup guide
 
 ## 1. Prerequisites
-Node.js 20.9+ (22 recommended), npm, a Supabase project (free tier is fine), Git. For the disposable local stack: PostgreSQL 16 server binaries (`pg_ctl`, `initdb`).
+Node.js 20.9+ (22 recommended), npm, a Supabase project (free tier is fine), Git. For the disposable local stack: PostgreSQL 16 server binaries (`pg_ctl`, `initdb`), or Docker (the start script falls back to a disposable `postgres:16` container when binaries are absent).
 
 ## 2. Install
 ```bash

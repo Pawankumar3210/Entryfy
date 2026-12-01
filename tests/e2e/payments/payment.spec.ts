@@ -10,8 +10,9 @@ const payRows = async (id: string) => (await svc().from("payments").select("*").
 
 test.describe("Simulated payments", () => {
   test("[TC-PAY-001] demo-mode banner is clearly visible on the payment page", async ({ page, loginAs }) => {
-    const { att, bookingId } = await pendingBooking(); await loginAs(att); await page.goto(`/checkout/${bookingId}`);
+    const { att, ev, bookingId } = await pendingBooking(); await loginAs(att); await page.goto(`/checkout/${bookingId}`);
     await expect(page.getByText("DEMO MODE — NO REAL MONEY WILL BE CHARGED.")).toBeVisible();
+    await expect(page.getByText(ev.title, { exact: true })).toBeVisible();
   });
 
   test("[TC-PAY-002] successful payment confirms the booking and records a succeeded transaction", async ({ page, loginAs }) => {
@@ -78,7 +79,7 @@ test.describe("Simulated payments", () => {
 
   test("[TC-PAY-012] no raw card data is persisted anywhere in the payment record", async ({ page, loginAs }) => {
     const { att, bookingId } = await pendingBooking(); await loginAs(att); await page.goto(`/checkout/${bookingId}`); await new CheckoutPage(page).payCard("4242424242424242", { cvc: "987" });
-    await expect(page.getByTestId("booking-success")).toBeVisible(); const dump = JSON.stringify(await payRows(bookingId)); expect(dump).not.toContain("4242424242424242"); expect(dump).not.toContain("987"); expect(dump).toContain("····4242");
+    await expect(page.getByTestId("booking-success")).toBeVisible(); const dump = JSON.stringify(await payRows(bookingId)); expect(dump).not.toContain("4242424242424242"); expect(dump).not.toMatch(/\b987\b/); expect(dump).toContain("····4242");
   });
 
   test("[TC-PAY-013] a user cannot pay for someone else's booking", async ({ page, loginAs, newUser }) => {

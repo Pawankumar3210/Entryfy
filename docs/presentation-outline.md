@@ -15,7 +15,7 @@
 | 9 | Testing methodology | Levels, techniques (BVA, EP, decision tables, state transition, concurrency, error guessing), per-test isolated data | Test pyramid / technique table |
 | 10 | Playwright framework | POM, fixtures, data factories, reports, traces, CI | Automation architecture diagram (final report §15) |
 | 11 | Test execution results | 177/177 E2E, 132/132 DB tests, 31/31 requirements verified; by-module table | Bar/table from the summary; screenshot of Playwright HTML report |
-| 12 | Defect analysis | 4 defects found (2 Critical, 1 High, 1 Medium), all fixed and re-verified; lesson: integration bugs slip past typecheck/build | Defect table from `defect-report.csv` |
+| 12 | Defect analysis | 6 defects found (2 Critical, 1 High, 3 Medium), all fixed and re-verified; lesson: integration and responsive bugs slip past typecheck/build | Defect table from `defect-report.csv` |
 | 13 | Deployment & demo | Vercel + Supabase steps (not yet deployed from the build environment); live demo script below | Deployment checklist; demo recording |
 | 14 | Future scope | Real gateway, email/SMS, camera QR, cross-browser CI, axe, load tests | Roadmap graphic |
 | 15 | Conclusion & Q&A | Goals met; limitations stated openly; thanks | Summary slide |
