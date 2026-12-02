@@ -46,8 +46,6 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
       <SiteHeader />
       <main id="main">
         <section className="hero-aurora relative overflow-hidden border-b border-line">
-          <div aria-hidden className="bg-grid absolute inset-0 opacity-60" />
-          <div aria-hidden className="orb -right-24 -top-16 h-64 w-64 bg-accent" />
           <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 lg:px-8">
             <Link href="/events" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-accent"><ArrowLeft size={15} /> All events</Link>
             <div className="mt-5 grid gap-8 lg:grid-cols-[1.12fr_0.88fr] lg:items-center">
@@ -59,10 +57,10 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
                 </div>
                 <h1 className="display-title mt-4 text-3xl font-semibold leading-[1.08] sm:text-5xl" data-testid="event-title">{ev.title}</h1>
                 <ul className="mt-5 flex flex-wrap gap-2 text-sm">
-                  <li className="inline-flex items-center gap-2 rounded-xl border border-line bg-card/70 px-3 py-2 text-muted backdrop-blur"><CalendarDays size={15} className="text-accent" />{fmtDateTime(ev.starts_at)}</li>
-                  <li className="inline-flex items-center gap-2 rounded-xl border border-line bg-card/70 px-3 py-2 text-muted backdrop-blur"><MapPin size={15} className="text-accent" />{ev.venue}, {ev.city}</li>
-                  <li className="inline-flex items-center gap-2 rounded-xl border border-line bg-card/70 px-3 py-2 text-muted backdrop-blur"><UserRound size={15} className="text-accent" />{ev.organizer_name ?? "Entryfy organizer"}</li>
-                  {ev.review_count > 0 && <li className="inline-flex items-center gap-2 rounded-xl border border-line bg-card/70 px-3 py-2 text-muted backdrop-blur"><Star size={15} className="fill-current text-warn" />{ev.avg_rating} · {ev.review_count} review{ev.review_count === 1 ? "" : "s"}</li>}
+                  <li className="glass inline-flex items-center gap-2 rounded-xl border border-line px-3 py-2 text-muted"><CalendarDays size={15} className="text-accent" />{fmtDateTime(ev.starts_at)}</li>
+                  <li className="glass inline-flex items-center gap-2 rounded-xl border border-line px-3 py-2 text-muted"><MapPin size={15} className="text-accent" />{ev.venue}, {ev.city}</li>
+                  <li className="glass inline-flex items-center gap-2 rounded-xl border border-line px-3 py-2 text-muted"><UserRound size={15} className="text-accent" />{ev.organizer_name ?? "Entryfy organizer"}</li>
+                  {ev.review_count > 0 && <li className="glass inline-flex items-center gap-2 rounded-xl border border-line px-3 py-2 text-muted"><Star size={15} className="fill-current text-warn" />{ev.avg_rating} · {ev.review_count} review{ev.review_count === 1 ? "" : "s"}</li>}
                 </ul>
                 <div className="mt-5 flex flex-wrap items-center gap-4 text-xs text-muted">
                   <span className="inline-flex items-center gap-1.5"><Clock3 size={13} />Doors {fmtDateTime(ev.starts_at)} – {fmtDateTime(ev.ends_at)}</span>
@@ -70,9 +68,8 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
                 </div>
               </div>
               <div className="relative">
-                <div aria-hidden className="absolute -inset-4 rounded-[2rem] bg-accent/10 blur-2xl" />
-                <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-line shadow-2xl">
-                  <Poster slug={ev.category_slug} src={ev.image_url} title={ev.title} overlay className="h-full" />
+                <div className="glass-card relative aspect-[16/10] overflow-hidden rounded-3xl p-1.5">
+                  <Poster slug={ev.category_slug} src={ev.image_url} title={ev.title} overlay className="h-full rounded-[1.15rem]" />
                   <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent" />
                 </div>
               </div>
@@ -100,7 +97,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
 
             <section className="mt-8" aria-labelledby="reviews-h">
               <h2 id="reviews-h" className="text-xl font-semibold">Reviews</h2>
-              <div className="mt-4 space-y-3">
+              <div className="stagger mt-4 space-y-3">
                 {(reviews ?? []).length === 0 ? <EmptyState title="No reviews yet" description="Attendees can review this event after it ends." /> :
                   reviews!.map((r) => (
                     <Card key={r.id} className="p-4">

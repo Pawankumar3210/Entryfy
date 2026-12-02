@@ -27,7 +27,6 @@ export default async function Checkout({ params }: { params: Promise<{ bookingId
       <SiteHeader />
       <main id="main">
         <section className="hero-aurora relative overflow-hidden border-b border-line">
-          <div aria-hidden className="bg-grid absolute inset-0 opacity-50" />
           <div className="relative mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
             <p className="kicker">Secure checkout</p>
             <h1 className="display-title mt-2 text-3xl font-semibold sm:text-4xl">Complete your booking</h1>

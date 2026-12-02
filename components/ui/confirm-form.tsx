@@ -17,7 +17,7 @@ export function ConfirmAction({ label, title, description, confirmLabel = "Confi
   return (
     <>
       <Button type="button" variant={variant} size={size} onClick={() => { setMsg(null); ref.current?.showModal(); }} data-testid={testId}>{label}</Button>
-      <dialog ref={ref} role="alertdialog" aria-labelledby={`${uid}-t`} className="m-auto w-[min(92vw,26rem)] rounded-2xl border border-line bg-card p-5 text-fg shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm">
+      <dialog ref={ref} role="alertdialog" aria-labelledby={`${uid}-t`} className="glass-panel m-auto w-[min(92vw,26rem)] rounded-2xl p-5 text-fg shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-md">
         <form onSubmit={(e) => { e.preventDefault(); const fd = new FormData(e.currentTarget); start(async () => { const r = await action(fd); if (r && !r.ok) setMsg(r.message ?? "Action failed"); else ref.current?.close(); }); }}>
           <h2 id={`${uid}-t`} className="text-lg font-semibold">{title}</h2>
           <p className="mt-1.5 text-sm text-muted">{description}</p>

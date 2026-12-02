@@ -58,12 +58,9 @@ export default async function Home() {
       <main id="main">
         {/* ---------------------------------------------------------- Hero */}
         <section className="hero-aurora relative overflow-hidden border-b border-line">
-          <div aria-hidden className="bg-grid absolute inset-0 opacity-70" />
-          <div aria-hidden className="orb -right-24 top-0 h-72 w-72 bg-accent" />
-          <div aria-hidden className="orb -left-32 top-40 h-64 w-64 bg-accent-2" />
           <div className="relative mx-auto grid max-w-7xl gap-12 px-4 pb-14 pt-14 sm:px-6 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:px-8 lg:pb-20 lg:pt-24">
             <div className="animate-fade-up">
-              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-card/70 px-3 py-1.5 text-xs font-medium text-muted backdrop-blur">
+              <span className="glass inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-muted">
                 <span className="pulse-dot" /> Smart ticketing · Demo payments · Public test suite
               </span>
               <h1 className="display-title mt-5 max-w-3xl text-[2.6rem] font-semibold leading-[1.03] sm:text-6xl lg:text-[4.25rem]">
@@ -72,7 +69,7 @@ export default async function Home() {
               <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
                 Discover what&apos;s happening, secure your spot in seconds and walk in with a verified QR ticket. Organizers publish, track and check in — all from one polished platform.
               </p>
-              <form action="/events" method="get" role="search" className="mt-8 flex max-w-xl flex-col gap-2 rounded-2xl border border-line bg-card/70 p-2 shadow-xl backdrop-blur sm:flex-row sm:items-center">
+              <form action="/events" method="get" role="search" className="glass-card mt-8 flex max-w-xl flex-col gap-2 rounded-2xl p-2 sm:flex-row sm:items-center">
                 <label htmlFor="hero-q" className="sr-only">Search events</label>
                 <div className="relative flex-1">
                   <Search size={17} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
@@ -83,15 +80,14 @@ export default async function Home() {
               <div className="mt-5 flex flex-wrap items-center gap-2">
                 <span className="text-xs font-medium uppercase tracking-wider text-muted">Trending:</span>
                 {(cats.data ?? []).slice(0, 5).map((c) => (
-                  <Link key={c.slug} href={`/events?category=${c.slug}`} className="rounded-full border border-line bg-card/60 px-3 py-1 text-xs text-muted transition-colors hover:border-accent/50 hover:text-accent">{c.name}</Link>
+                  <Link key={c.slug} href={`/events?category=${c.slug}`} className="glass rounded-full border border-line px-3 py-1 text-xs text-muted transition-all duration-300 hover:-translate-y-px hover:border-accent/50 hover:text-accent">{c.name}</Link>
                 ))}
               </div>
             </div>
 
             {heroEvent && (
               <div className="relative mx-auto hidden w-full max-w-md lg:block">
-                <div aria-hidden className="absolute -inset-6 rounded-[2rem] bg-accent/10 blur-3xl" />
-                <Link href={`/events/${heroEvent.id}`} className="group relative block overflow-hidden rounded-[1.6rem] border border-line bg-card shadow-[0_40px_100px_-40px_rgba(0,0,0,0.9)]">
+                <Link href={`/events/${heroEvent.id}`} className="glass-card card-hover group relative block overflow-hidden rounded-[1.6rem]">
                   <div className="relative">
                     <Poster slug={heroEvent.category_slug} src={heroEvent.image_url} title={heroEvent.title} overlay className="h-64" />
                     <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
@@ -107,11 +103,11 @@ export default async function Home() {
                     <span className="inline-flex items-center gap-1 text-sm font-semibold text-accent transition-transform group-hover:translate-x-0.5">View event <ArrowRight size={15} /></span>
                   </div>
                 </Link>
-                <div className="animate-floaty absolute -left-7 top-24 rounded-2xl border border-line bg-card/95 p-3 shadow-xl backdrop-blur">
+                <div className="glass-card animate-floaty absolute -left-7 top-24 rounded-2xl p-3">
                   <p className="flex items-center gap-2 text-xs font-semibold"><CheckCircle2 size={15} className="text-ok" /> Ticket verified</p>
                   <p className="mt-0.5 pl-6 text-[10px] uppercase tracking-wider text-muted">Checked in just now</p>
                 </div>
-                <div className="animate-floaty absolute -right-5 bottom-16 rounded-2xl border border-line bg-card/95 p-3 shadow-xl backdrop-blur [animation-delay:1.4s]">
+                <div className="glass-card animate-floaty absolute -right-5 bottom-16 rounded-2xl p-3 [animation-delay:1.4s]">
                   <div aria-hidden className="grid grid-cols-7 gap-[2px]">
                     {QR_CELLS.map((v, i) => <span key={i} className={`h-1.5 w-1.5 rounded-[1px] ${v ? "bg-fg" : "bg-transparent"}`} />)}
                   </div>
@@ -122,9 +118,9 @@ export default async function Home() {
           </div>
 
           <div className="relative mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
-            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line/70 lg:grid-cols-4">
+            <dl className="glass-card stagger grid grid-cols-2 gap-px overflow-hidden rounded-2xl lg:grid-cols-4">
               {statsRows.map(([label, value, hint]) => (
-                <div key={label} className="flex flex-col bg-card/80 px-5 py-4 backdrop-blur">
+                <div key={label} className="flex flex-col border border-line/20 bg-card/30 px-5 py-4 transition-colors duration-300 hover:bg-card/55">
                   <dt className="order-2 mt-0.5 text-sm font-medium">{label}</dt>
                   <dd className="order-1 display-title text-2xl font-semibold sm:text-3xl" data-testid="platform-stat">{value}</dd>
                   <dd className="order-3 text-[11px] uppercase tracking-wide text-muted">{hint}</dd>
@@ -140,12 +136,12 @@ export default async function Home() {
             <div><p className="kicker">Explore by interest</p><h2 id="cats" className="mt-2 text-2xl font-semibold sm:text-3xl">Popular categories</h2></div>
             <Link href="/events" className="inline-flex items-center gap-1 text-sm font-semibold text-accent">All events <ArrowUpRight size={15} /></Link>
           </div>
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="stagger mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {(cats.data ?? []).map((c) => {
               const Icon = CATEGORY_ICONS[c.slug] ?? Sparkles;
               return (
-                <Link key={c.slug} href={`/events?category=${c.slug}`} className="group flex items-center gap-3 rounded-2xl border border-line bg-card/60 p-4 transition-all hover:border-accent/50 hover:bg-card">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-accent/20 bg-accent-soft text-accent transition-transform group-hover:scale-105"><Icon size={18} /></span>
+                <Link key={c.slug} href={`/events?category=${c.slug}`} className="glass-card group flex items-center gap-3 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/45">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-accent/20 bg-accent-soft text-accent transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105"><Icon size={18} /></span>
                   <span className="min-w-0"><span className="block truncate text-sm font-semibold">{c.name}</span><span className="text-[11px] text-muted">Browse events</span></span>
                 </Link>
               );
@@ -161,7 +157,7 @@ export default async function Home() {
           </div>
           <div className="mt-6">
             {featured.length === 0 ? <EmptyState title="No featured events right now." description="New highlights rotate in as organizers publish events." /> : (
-              <div className="grid gap-5 lg:grid-cols-2">
+              <div className="stagger grid gap-5 lg:grid-cols-2">
                 <div className="lg:col-span-2"><FeaturedEventCard e={featured[0]} /></div>
                 {featured.slice(1).map((e) => <EventCard key={e.id} e={e} />)}
                 {featured.length === 1 && ((upcoming.data ?? []) as EventRow[]).slice(0, 2).map((e) => <EventCard key={e.id} e={e} />)}
@@ -178,7 +174,7 @@ export default async function Home() {
           </div>
           <div className="mt-6">
             {(upcoming.data ?? []).length === 0 ? <EmptyState title="No upcoming events yet." description="Organizers are preparing the next lineup — check back soon." action={<LinkButton href="/attendee/become-organizer" variant="secondary">Host an event</LinkButton>} /> : (
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{((upcoming.data ?? []) as EventRow[]).map((e) => <EventCard key={e.id} e={e} />)}</div>
+              <div className="stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{((upcoming.data ?? []) as EventRow[]).map((e) => <EventCard key={e.id} e={e} />)}</div>
             )}
           </div>
         </section>
@@ -192,7 +188,7 @@ export default async function Home() {
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">The events with the most confirmed seats this week. Tickets move quickly — grab yours before the waitlist opens.</p>
               <LinkButton href="/events?sort=popular" variant="secondary" className="mt-5">Explore popular events</LinkButton>
             </div>
-            <div className="space-y-3">
+            <div className="stagger space-y-3">
               {(trending.data ?? []).length === 0 ? <EmptyState title="Trending events appear once tickets start selling." /> :
                 ((trending.data ?? []) as EventRow[]).map((e, i) => <TrendingEvent key={e.id} e={e} rank={i + 1} />)}
             </div>
@@ -205,10 +201,10 @@ export default async function Home() {
             <div><p className="kicker">From discovery to door</p><h2 id="how" className="mt-2 text-2xl font-semibold sm:text-3xl">How Entryfy works</h2></div>
             <span className="text-xs text-muted">Four steps. Zero paper tickets.</span>
           </div>
-          <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="stagger mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {how.map((h, i) => (
               <li key={h.t} className="group relative">
-                <Card className="h-full overflow-hidden p-5 transition-colors group-hover:border-accent/40">
+                <Card className="h-full overflow-hidden p-5 transition-colors duration-300 group-hover:border-accent/40">
                   <div className="flex items-center justify-between">
                     <span className="grid h-11 w-11 place-items-center rounded-xl border border-accent/20 bg-accent-soft text-accent"><h.i size={20} /></span>
                     <span className="display-title text-2xl font-semibold text-muted/30">0{i + 1}</span>
@@ -224,8 +220,7 @@ export default async function Home() {
 
         {/* -------------------------------------------------------- Organizers */}
         <section id="organizers" className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8" aria-labelledby="org">
-          <div className="relative overflow-hidden rounded-[2rem] border border-line bg-[radial-gradient(900px_400px_at_15%_0%,color-mix(in_srgb,var(--accent)_16%,transparent),transparent_60%),radial-gradient(700px_400px_at_100%_100%,color-mix(in_srgb,var(--accent-2)_14%,transparent),transparent_60%)] p-7 sm:p-10 lg:p-12">
-            <div aria-hidden className="bg-grid absolute inset-0 opacity-40" />
+          <div className="glass-panel panel-accent relative overflow-hidden rounded-[2rem] p-7 sm:p-10 lg:p-12">
             <div className="relative grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
               <div>
                 <p className="kicker">For organizers</p>
@@ -280,10 +275,10 @@ export default async function Home() {
               <h2 id="voices-h" className="mt-2 text-2xl font-semibold sm:text-3xl">What people say <span className="ml-2 align-middle text-xs font-normal normal-case tracking-normal text-muted">(demo content — fictional quotes)</span></h2>
             </div>
           </div>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <div className="stagger mt-6 grid gap-4 md:grid-cols-3">
             {[
-              ["Booking took under a minute and the QR ticket worked at the gate.", "Sample attendee", "SA", "from-cyan-500 to-blue-600"],
-              ["Live check-in numbers made the day run smoothly. No spreadsheets, no guessing.", "Sample organizer", "SO", "from-indigo-500 to-purple-600"],
+              ["Booking took under a minute and the QR ticket worked at the gate.", "Sample attendee", "SA", "from-sky-500 to-blue-600"],
+              ["Live check-in numbers made the day run smoothly. No spreadsheets, no guessing.", "Sample organizer", "SO", "from-blue-600 to-teal-500"],
               ["Coupons and waitlists saved our workshop from empty seats after a last-minute dropout.", "Sample club lead", "SC", "from-teal-500 to-emerald-600"],
             ].map(([q, a, initials, grad]) => (
               <Card key={a} className="flex flex-col p-6">
@@ -301,8 +296,7 @@ export default async function Home() {
 
         {/* --------------------------------------------------------- Final CTA */}
         <section className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-[2rem] border border-accent/25 bg-[linear-gradient(120deg,color-mix(in_srgb,var(--accent)_18%,transparent),color-mix(in_srgb,var(--accent-2)_16%,transparent))] px-6 py-14 text-center">
-            <div aria-hidden className="bg-grid absolute inset-0 opacity-30" />
+          <div className="glass-panel panel-accent relative overflow-hidden rounded-[2rem] px-6 py-14 text-center">
             <div className="relative mx-auto max-w-2xl">
               <p className="kicker justify-center">Discover · Secure · Experience</p>
               <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Your next experience is one ticket away.</h2>

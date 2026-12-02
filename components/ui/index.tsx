@@ -7,19 +7,19 @@ import { cn } from "@/lib/utils/format";
 type BtnProps = React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "secondary" | "danger" | "ghost"; size?: "sm" | "md" };
 const btn = (variant: BtnProps["variant"] = "primary", size: BtnProps["size"] = "md") =>
   cn(
-    "group relative inline-flex items-center justify-center gap-2 rounded-xl font-semibold tracking-tight transition-all duration-200 disabled:pointer-events-none disabled:opacity-50",
+    "btn-shine group relative inline-flex items-center justify-center gap-2 rounded-xl font-semibold tracking-tight transition-all duration-300 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50",
     size === "sm" ? "h-9 px-3.5 text-[13px]" : "h-11 px-5 text-sm",
-    variant === "primary" && "bg-[linear-gradient(135deg,var(--accent),#0ea5e9)] text-accent-fg shadow-[0_14px_36px_-18px_var(--accent)] hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0",
-    variant === "secondary" && "border border-line bg-card/80 text-fg hover:border-accent/50 hover:bg-soft",
-    variant === "danger" && "bg-danger text-white shadow-[0_14px_36px_-18px_var(--danger)] hover:-translate-y-0.5 hover:brightness-110",
-    variant === "ghost" && "text-muted hover:bg-soft hover:text-fg",
+    variant === "primary" && "bg-[linear-gradient(135deg,var(--accent),var(--accent-2))] text-accent-fg shadow-[0_12px_28px_-18px_rgba(2,8,23,0.65)] hover:-translate-y-0.5 hover:brightness-105",
+    variant === "secondary" && "glass-field border text-fg hover:-translate-y-0.5 hover:bg-card/70",
+    variant === "danger" && "bg-danger text-white shadow-[0_12px_28px_-18px_rgba(2,8,23,0.55)] hover:-translate-y-0.5 hover:brightness-110",
+    variant === "ghost" && "text-muted hover:bg-soft/70 hover:text-fg",
   );
 export function Button({ variant, size, className, ...p }: BtnProps) { return <button className={cn(btn(variant, size), className)} {...p} />; }
 export function LinkButton({ href, variant, size, className, children }: { href: string; variant?: BtnProps["variant"]; size?: BtnProps["size"]; className?: string; children: React.ReactNode }) {
   return <Link href={href} className={cn(btn(variant, size), className)}>{children}</Link>;
 }
 
-const field = "w-full rounded-xl border border-line bg-card/70 px-3.5 text-sm text-fg placeholder:text-muted/60 transition-colors focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/10 disabled:opacity-60";
+const field = "glass-field w-full rounded-xl border px-3.5 text-sm text-fg placeholder:text-muted/55 transition-[border-color,background-color,box-shadow] duration-300 focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/10 disabled:opacity-60";
 export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(function Input({ className, ...p }, ref) { return <input ref={ref} className={cn(field, "h-11", className)} {...p} />; });
 export const Textarea = React.forwardRef<HTMLTextAreaElement, React.TextareaHTMLAttributes<HTMLTextAreaElement>>(function Textarea({ className, ...p }, ref) { return <textarea ref={ref} className={cn(field, "min-h-24 py-2.5", className)} {...p} />; });
 export const Select = React.forwardRef<HTMLSelectElement, React.SelectHTMLAttributes<HTMLSelectElement>>(function Select({ className, ...p }, ref) { return <select ref={ref} className={cn(field, "h-11", className)} {...p} />; });
@@ -37,7 +37,7 @@ export function Field({ id, label, error, hint, children }: { id: string; label:
 }
 
 export function Card({ className, ...p }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("rounded-2xl border border-line bg-card/90 shadow-[0_20px_55px_-45px_rgba(0,0,0,0.9)] backdrop-blur-sm", className)} {...p} />;
+  return <div className={cn("glass-card rounded-2xl", className)} {...p} />;
 }
 
 export function Badge({ tone = "neutral", children, className }: { tone?: "neutral" | "ok" | "warn" | "danger" | "accent"; children: React.ReactNode; className?: string }) {
@@ -64,8 +64,8 @@ export function Alert({ tone = "info", children, className, ...rest }: { tone?: 
 
 export function EmptyState({ title, description, action }: { title: string; description?: string; action?: React.ReactNode }) {
   return (
-    <div className="flex flex-col items-center rounded-2xl border border-dashed border-line bg-card/40 px-6 py-12 text-center">
-      <span className="grid h-12 w-12 place-items-center rounded-2xl border border-line bg-soft text-muted"><Inbox size={20} /></span>
+    <div className="glass-card flex flex-col items-center rounded-2xl border-dashed px-6 py-12 text-center">
+      <span className="grid h-12 w-12 place-items-center rounded-2xl border border-line bg-soft/60 text-muted"><Inbox size={20} /></span>
       <p className="mt-4 font-semibold">{title}</p>
       {description && <p className="mt-1 max-w-sm text-sm text-muted">{description}</p>}
       {action && <div className="mt-5">{action}</div>}
@@ -100,7 +100,7 @@ export function Stat({ label, value, hint }: { label: string; value: React.React
 }
 
 export function Table({ children }: { children: React.ReactNode }) {
-  return <div className="overflow-x-auto rounded-2xl border border-line bg-card/80"><table className="w-full text-sm">{children}</table></div>;
+  return <div className="glass-card overflow-x-auto rounded-2xl"><table className="w-full text-sm">{children}</table></div>;
 }
-export const Th = ({ children }: { children?: React.ReactNode }) => <th scope="col" className="sticky top-0 whitespace-nowrap border-b border-line bg-soft/70 px-3.5 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-muted backdrop-blur">{children}</th>;
+export const Th = ({ children }: { children?: React.ReactNode }) => <th scope="col" className="sticky top-0 whitespace-nowrap border-b border-line bg-soft/55 px-3.5 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-muted backdrop-blur-xl">{children}</th>;
 export const Td = ({ children, className }: { children?: React.ReactNode; className?: string }) => <td className={cn("border-t border-line/70 px-3.5 py-3 align-top", className)}>{children}</td>;

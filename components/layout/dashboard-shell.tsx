@@ -13,9 +13,9 @@ export async function DashboardShell({ title, items, children }: { title: string
       <SiteHeader />
       <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 md:grid-cols-[15rem_1fr] lg:px-8 lg:py-8">
         <aside className="md:sticky md:top-24 md:self-start">
-          <div className="rounded-2xl border border-line bg-card/70 p-3 shadow-[0_20px_50px_-45px_rgba(0,0,0,0.9)] backdrop-blur">
+          <div className="glass-card rounded-2xl p-3">
             {user && (
-              <Link href={homeFor(user.role)} className="mb-3 flex items-center gap-3 rounded-xl border border-line/70 bg-soft/50 p-3 transition-colors hover:border-accent/40">
+              <Link href={homeFor(user.role)} className="mb-3 flex items-center gap-3 rounded-xl border border-line/60 bg-soft/35 p-3 transition-all duration-300 hover:-translate-y-px hover:border-accent/40 hover:bg-soft/60">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[linear-gradient(135deg,var(--accent),#2563eb)] text-xs font-bold text-accent-fg">{initials}</span>
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-semibold">{user.full_name || "Entryfy user"}</span>
