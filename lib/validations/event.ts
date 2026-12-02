@@ -23,7 +23,11 @@ export const eventSchema = z.object({
   capacity: z.number({ error: "Enter the total capacity" }).int("Capacity must be a whole number").min(1, "Capacity must be a positive number").max(100_000),
   cancellation_hours: z.number().int().min(0).max(720),
   terms: z.string().trim().max(3000).optional(),
-  image_url: z.string().trim().url().regex(/^https:\/\//i, "Image URL must use https").or(z.literal("")).optional(),
+  image_url: z.string().trim().max(500).refine((v) => {
+    if (!v) return true;
+    if (/^\/events\/[a-z0-9-]+\.(?:webp|jpe?g|png)$/i.test(v)) return true;
+    try { return new URL(v).protocol === "https:"; } catch { return false; }
+  }, "Image URL must use https or a local /events image").optional(),
   ticket_types: z.array(ticketTypeSchema).min(1, "Add at least one ticket type").max(8),
 }).superRefine((v, ctx) => {
   const t = (s: string) => new Date(fromIstInput(s) ?? 0).getTime();

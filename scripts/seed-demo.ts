@@ -37,9 +37,9 @@ async function main() {
   const cat = (s: string) => cats!.find((c) => c.slug === s)!.id;
 
   type T = { name: string; price: number; qty: number; max?: number; description?: string };
-  const mk = async (org: string, o: { title: string; cat: string; city: string; venue: string; in: number; hours?: number; tickets: T[]; featured?: boolean; status?: string; desc?: string; cancelHours?: number }) => {
+  const mk = async (org: string, o: { title: string; cat: string; city: string; venue: string; in: number; hours?: number; tickets: T[]; featured?: boolean; status?: string; desc?: string; cancelHours?: number; image?: string }) => {
     const start = at(o.in, 10), end = new Date(+new Date(start) + (o.hours ?? 4) * 3600_000).toISOString();
-    const { data, error } = await svc.from("events").insert({ organizer_id: org, category_id: cat(o.cat), title: o.title, description: o.desc ?? `${o.title} — a fictional demo event hosted on Entryfy.`, venue: o.venue, city: o.city, address: "Demo address, fictional",
+    const { data, error } = await svc.from("events").insert({ organizer_id: org, category_id: cat(o.cat), title: o.title, description: o.desc ?? `${o.title} — a fictional demo event hosted on Entryfy.`, image_url: o.image ?? null, venue: o.venue, city: o.city, address: "Demo address, fictional",
       starts_at: start, ends_at: end, reg_opens_at: at(-10), reg_closes_at: end, capacity: o.tickets.reduce((a, t) => a + t.qty, 0), status: o.status ?? "published", is_featured: !!o.featured, cancellation_hours: o.cancelHours ?? 24, terms: "Demo terms: tickets are non-transferable. Fictional event." }).select("id").single();
     if (error) throw new Error(`event ${o.title}: ${error.message}`);
     const { error: e2 } = await svc.from("ticket_types").insert(o.tickets.map((t, i) => ({ event_id: data.id, name: t.name, description: t.description ?? null, price_minor: t.price * 100, quantity: t.qty, max_per_booking: t.max ?? 10, sort_order: i })));
@@ -47,23 +47,23 @@ async function main() {
     return data.id as string;
   };
 
-  const summit = await mk(org1, { title: "Entryfy Tech Summit 2027", cat: "technology", city: "Bengaluru", venue: "Nova Convention Centre", in: 30, hours: 8, featured: true, tickets: [{ name: "General", price: 1499, qty: 200, description: "Full-day access" }, { name: "VIP", price: 4999, qty: 20, max: 4, description: "Front rows + lounge" }] });
-  await mk(org1, { title: "Intro to React Workshop", cat: "workshops", city: "Pune", venue: "Hub 21 Lab", in: 12, hours: 5, tickets: [{ name: "Standard", price: 299, qty: 40 }] });
-  await mk(org1, { title: "Campus Music Night", cat: "music", city: "Mumbai", venue: "Seaview Amphitheatre", in: 20, hours: 4, featured: true, tickets: [{ name: "Entry", price: 499, qty: 300 }, { name: "Front Row", price: 1299, qty: 30, max: 4 }] });
-  await mk(org1, { title: "AI & Ethics Seminar", cat: "education", city: "Delhi", venue: "Lakshmi Auditorium", in: 9, tickets: [{ name: "Free Pass", price: 0, qty: 120 }] });
-  await mk(org1, { title: "Startup Pitch Day", cat: "business", city: "Hyderabad", venue: "Founders Loft", in: 25, tickets: [{ name: "Audience", price: 199, qty: 80 }, { name: "Investor", price: 999, qty: 10, max: 2 }] });
-  await mk(org1, { title: "City Marathon 5K", cat: "sports", city: "Chennai", venue: "Marina Promenade", in: 40, hours: 3, tickets: [{ name: "Runner", price: 0, qty: 500, max: 5 }] });
-  await mk(org1, { title: "Dandiya Night", cat: "cultural", city: "Ahmedabad", venue: "Riverfront Grounds", in: 33, hours: 5, tickets: [{ name: "Couple", price: 700, qty: 100, max: 5 }, { name: "Single", price: 350, qty: 200 }] });
-  await mk(org2, { title: "Open Source Conference India", cat: "conferences", city: "Bengaluru", venue: "Garden City Hall", in: 45, hours: 9, tickets: [{ name: "Early Bird", price: 999, qty: 50 }, { name: "Regular", price: 1499, qty: 300 }] });
-  await mk(org2, { title: "Winter Food Festival", cat: "festivals", city: "Kolkata", venue: "Maidan Food Court", in: 18, hours: 8, tickets: [{ name: "Free Entry", price: 0, qty: 1000, max: 10 }] });
-  await mk(org2, { title: "Community Clean-up Drive", cat: "community", city: "Jaipur", venue: "Lake Side Park", in: 6, hours: 3, tickets: [{ name: "Volunteer", price: 0, qty: 60 }] });
-  await mk(org2, { title: "Photography Masterclass", cat: "workshops", city: "Goa", venue: "Beach Studio", in: 27, hours: 6, tickets: [{ name: "Seat", price: 799, qty: 25, max: 3 }] });
-  const jazz = await mk(org1, { title: "Sold-Out Jazz Evening", cat: "music", city: "Bengaluru", venue: "Blue Note Hall", in: 15, hours: 3, tickets: [{ name: "General", price: 0, qty: 2, max: 2 }] });
-  await mk(org1, { title: "Upcoming Robotics Expo", cat: "technology", city: "Pune", venue: "Tech Park Arena", in: 60, status: "draft", tickets: [{ name: "General", price: 100, qty: 100 }] });
-  await mk(org2, { title: "Rain-Check Concert", cat: "music", city: "Mumbai", venue: "Open Air Stage", in: 22, status: "cancelled", tickets: [{ name: "General", price: 500, qty: 100 }] });
+  const summit = await mk(org1, { title: "Entryfy Tech Summit 2027", cat: "technology", city: "Bengaluru", venue: "Nova Convention Centre", image: "/events/tech-summit.webp", in: 30, hours: 8, featured: true, tickets: [{ name: "General", price: 1499, qty: 200, description: "Full-day access" }, { name: "VIP", price: 4999, qty: 20, max: 4, description: "Front rows + lounge" }] });
+  await mk(org1, { title: "Intro to React Workshop", cat: "workshops", city: "Pune", venue: "Hub 21 Lab", image: "/events/react-workshop.webp", in: 12, hours: 5, tickets: [{ name: "Standard", price: 299, qty: 40 }] });
+  await mk(org1, { title: "Campus Music Night", cat: "music", city: "Mumbai", venue: "Seaview Amphitheatre", image: "/events/campus-music-night.webp", in: 20, hours: 4, featured: true, tickets: [{ name: "Entry", price: 499, qty: 300 }, { name: "Front Row", price: 1299, qty: 30, max: 4 }] });
+  await mk(org1, { title: "AI & Ethics Seminar", cat: "education", city: "Delhi", venue: "Lakshmi Auditorium", image: "/events/ai-ethics-seminar.webp", in: 9, tickets: [{ name: "Free Pass", price: 0, qty: 120 }] });
+  await mk(org1, { title: "Startup Pitch Day", cat: "business", city: "Hyderabad", venue: "Founders Loft", image: "/events/startup-pitch-day.webp", in: 25, tickets: [{ name: "Audience", price: 199, qty: 80 }, { name: "Investor", price: 999, qty: 10, max: 2 }] });
+  await mk(org1, { title: "City Marathon 5K", cat: "sports", city: "Chennai", venue: "Marina Promenade", image: "/events/city-marathon.webp", in: 40, hours: 3, tickets: [{ name: "Runner", price: 0, qty: 500, max: 5 }] });
+  await mk(org1, { title: "Dandiya Night", cat: "cultural", city: "Ahmedabad", venue: "Riverfront Grounds", image: "/events/dandiya-night.webp", in: 33, hours: 5, tickets: [{ name: "Couple", price: 700, qty: 100, max: 5 }, { name: "Single", price: 350, qty: 200 }] });
+  await mk(org2, { title: "Open Source Conference India", cat: "conferences", city: "Bengaluru", venue: "Garden City Hall", image: "/events/open-source-conference.webp", in: 45, hours: 9, tickets: [{ name: "Early Bird", price: 999, qty: 50 }, { name: "Regular", price: 1499, qty: 300 }] });
+  await mk(org2, { title: "Winter Food Festival", cat: "festivals", city: "Kolkata", venue: "Maidan Food Court", image: "/events/winter-food-festival.webp", in: 18, hours: 8, tickets: [{ name: "Free Entry", price: 0, qty: 1000, max: 10 }] });
+  await mk(org2, { title: "Community Clean-up Drive", cat: "community", city: "Jaipur", venue: "Lake Side Park", image: "/events/community-cleanup.webp", in: 6, hours: 3, tickets: [{ name: "Volunteer", price: 0, qty: 60 }] });
+  await mk(org2, { title: "Photography Masterclass", cat: "workshops", city: "Goa", venue: "Beach Studio", image: "/events/photography-masterclass.webp", in: 27, hours: 6, tickets: [{ name: "Seat", price: 799, qty: 25, max: 3 }] });
+  const jazz = await mk(org1, { title: "Sold-Out Jazz Evening", cat: "music", city: "Bengaluru", venue: "Blue Note Hall", image: "/events/sold-out-jazz.webp", in: 15, hours: 3, tickets: [{ name: "General", price: 0, qty: 2, max: 2 }] });
+  await mk(org1, { title: "Upcoming Robotics Expo", cat: "technology", city: "Pune", venue: "Tech Park Arena", image: "/events/robotics-expo.webp", in: 60, status: "draft", tickets: [{ name: "General", price: 100, qty: 100 }] });
+  await mk(org2, { title: "Rain-Check Concert", cat: "music", city: "Mumbai", venue: "Open Air Stage", image: "/events/rain-check-concert.webp", in: 22, status: "cancelled", tickets: [{ name: "General", price: 500, qty: 100 }] });
 
   // Past (completed) event with bookings + reviews: book while it is still open, then move it into the past.
-  const hack = await mk(org1, { title: "Hackathon 2026", cat: "technology", city: "Bengaluru", venue: "Nova Convention Centre", in: 5, hours: 6, tickets: [{ name: "Participant", price: 0, qty: 50 }] });
+  const hack = await mk(org1, { title: "Hackathon 2026", cat: "technology", city: "Bengaluru", venue: "Nova Convention Centre", image: "/events/hackathon-2026.webp", in: 5, hours: 6, tickets: [{ name: "Participant", price: 0, qty: 50 }] });
 
   // Coupons
   const coupon = (c: Record<string, unknown>) => svc.from("coupons").insert({ organizer_id: org1, ...c });
