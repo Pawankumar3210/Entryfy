@@ -53,7 +53,7 @@ const footerCols = [
 
 export function SiteFooter() {
   return (
-    <footer className="site-footer relative mt-24 overflow-hidden border-t border-line/70 bg-bg-soft/25 backdrop-blur-2xl">
+    <footer className="site-footer relative mt-24 overflow-hidden border-t border-line/70 bg-bg/10 backdrop-blur-sm">
       <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>

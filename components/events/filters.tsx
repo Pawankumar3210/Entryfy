@@ -9,7 +9,7 @@ const labelCls = "mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1
 export function EventFilters({ f, categories }: { f: Filters; categories: { slug: string; name: string }[] }) {
   return (
     <form method="get" action="/events" role="search" aria-label="Filter events"
-      className="rounded-2xl border border-line bg-card/80 p-4 shadow-[0_30px_80px_-60px_rgba(0,0,0,0.9)] backdrop-blur sm:p-5">
+      className="glass-card rounded-2xl p-4 sm:p-5">
       <div className="flex flex-col gap-2 sm:flex-row">
         <div className="relative flex-1">
           <label htmlFor="q" className="sr-only">Search events</label>

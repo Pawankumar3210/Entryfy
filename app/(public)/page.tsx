@@ -60,10 +60,7 @@ export default async function Home() {
         <section className="hero-aurora relative overflow-hidden border-b border-line">
           <div className="relative mx-auto grid max-w-7xl gap-12 px-4 pb-14 pt-14 sm:px-6 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:px-8 lg:pb-20 lg:pt-24">
             <div className="animate-fade-up">
-              <span className="glass inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-muted">
-                <span className="pulse-dot" /> Smart ticketing · Demo payments · Public test suite
-              </span>
-              <h1 className="display-title mt-5 max-w-3xl text-[2.6rem] font-semibold leading-[1.03] sm:text-6xl lg:text-[4.25rem]">
+              <h1 className="display-title max-w-3xl text-[2.6rem] font-semibold leading-[1.03] sm:text-6xl lg:text-[4.25rem]">
                 Your Gateway to <span className="text-gradient">Every Experience.</span>
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
@@ -120,7 +117,7 @@ export default async function Home() {
           <div className="relative mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
             <dl className="glass-card stagger grid grid-cols-2 gap-px overflow-hidden rounded-2xl lg:grid-cols-4">
               {statsRows.map(([label, value, hint]) => (
-                <div key={label} className="flex flex-col border border-line/20 bg-card/30 px-5 py-4 transition-colors duration-300 hover:bg-card/55">
+                <div key={label} className="flex flex-col border border-line/20 bg-transparent px-5 py-4 transition-colors duration-300 hover:bg-white/30 dark:hover:bg-white/[0.04]">
                   <dt className="order-2 mt-0.5 text-sm font-medium">{label}</dt>
                   <dd className="order-1 display-title text-2xl font-semibold sm:text-3xl" data-testid="platform-stat">{value}</dd>
                   <dd className="order-3 text-[11px] uppercase tracking-wide text-muted">{hint}</dd>
