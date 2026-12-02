@@ -6,7 +6,9 @@ export const istInput = (daysFromNow: number, hour?: number) => { const d = new 
 
 export class EventFormPage {
   constructor(private page: Page) {}
-  goto() { return this.page.goto("/organizer/events/new"); }
+  private ready() { return this.page.locator('form[aria-label="Event form"][data-hydrated="true"]').waitFor(); }
+  async goto() { await this.page.goto("/organizer/events/new"); await this.ready(); }
+  async gotoEdit(id: string) { await this.page.goto(`/organizer/events/${id}/edit`); await this.ready(); }
   async fill(d: EventFormData) {
     const p = this.page;
     await p.getByLabel("Event title").fill(d.title);

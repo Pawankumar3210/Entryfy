@@ -1,5 +1,5 @@
 "use client";
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useFieldArray, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -15,6 +15,8 @@ export function EventForm({ eventId, defaults, categories, soldByType = {} }: { 
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [pending, start] = useTransition();
   const [uploading, setUploading] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  useEffect(() => { formRef.current?.setAttribute("data-hydrated", "true"); }, []);
   const e = (k: keyof EventInput) => (errors[k] as { message?: string } | undefined)?.message;
 
   const submit = (publish: boolean) => handleSubmit((v) => start(async () => {
@@ -26,7 +28,7 @@ export function EventForm({ eventId, defaults, categories, soldByType = {} }: { 
   }), () => setMsg({ ok: false, text: "Please fix the highlighted fields before saving." }))();
 
   return (
-    <form onSubmit={(ev) => { ev.preventDefault(); void submit(false); }} className="space-y-6" noValidate aria-label="Event form">
+    <form ref={formRef} onSubmit={(ev) => { ev.preventDefault(); void submit(false); }} className="space-y-6" noValidate aria-label="Event form" data-hydrated="false">
       <Card className="space-y-4 p-5"><h2 className="font-semibold">Basics</h2>
         <Field id="title" label="Event title" error={e("title")}><Input id="title" {...register("title")} /></Field>
         <Field id="description" label="Description" error={e("description")}><Textarea id="description" rows={5} {...register("description")} /></Field>
