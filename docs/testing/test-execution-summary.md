@@ -4,8 +4,8 @@
 
 ## Run information
 
-- Generated: 2026-12-01T15:54:10.733Z
-- Playwright run started: 2026-12-01T15:47:20.127Z; wall-clock duration: 388 s
+- Generated: 2026-12-02T04:17:52.651Z
+- Playwright run started: 2026-12-02T04:13:52.328Z; wall-clock duration: 197 s
 - Browser project: Chromium (desktop). Firefox/WebKit are configured (`CROSS_BROWSER=1`) but were **not** run.
 - Environment: local stand-in stack (`scripts/local-stack`): real PostgreSQL 16 running the project's migrations, with a PostgREST/GoTrue-compatible API emulator, plus the production build of the Next.js app. This is **not** a hosted Supabase project; see the limitations section.
 - Payments are simulated; no real money or real e-mail is involved.
