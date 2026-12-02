@@ -31,7 +31,12 @@ test.describe("Authentication", () => {
   });
 
   test("[TC-AUTH-005] successful login redirects an attendee to their dashboard", async ({ page, newUser }) => {
-    const u = await newUser(); const lp = new LoginPage(page); await lp.goto(); await lp.login(u.email, u.password);
+    const u = await newUser(); const lp = new LoginPage(page); await lp.goto();
+    const password = page.getByLabel("Password"); await password.fill(u.password);
+    await expect(password).toHaveAttribute("type", "password");
+    await page.getByRole("button", { name: "Show characters" }).click(); await expect(password).toHaveAttribute("type", "text");
+    await page.getByRole("button", { name: "Hide characters" }).click(); await expect(password).toHaveAttribute("type", "password");
+    await page.getByLabel("Email").fill(u.email); await page.getByRole("button", { name: "Sign in" }).click();
     await expect(page).toHaveURL(/\/attendee$/);
   });
 
