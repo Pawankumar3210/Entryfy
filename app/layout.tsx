@@ -6,7 +6,7 @@ const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", displa
 const sora = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "Entryfy — Your Gateway to Every Experience", template: "%s · Entryfy" },
+  title: { default: "Entryfy", template: "Entryfy" },
   description: "Discover events, register, and get QR tickets. Entryfy is an event registration and smart ticketing platform (demo payments).",
   applicationName: "Entryfy",
   keywords: ["events", "tickets", "event registration", "QR tickets", "Entryfy"],
